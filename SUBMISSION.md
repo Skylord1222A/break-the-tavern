@@ -7,8 +7,8 @@ Deadline: **18 Dec 2026, 01:00 UTC (02:00 WAT)**. Judging 18–21 Dec; winners a
 ## DoraHacks submission checklist
 
 - [ ] **Live Onyx testnet deploy link** — registry realm rendering the leaderboard:
-      `https://latest.testnets.gno.land/r/<your-g1>/break-the-tavern/registry`
-      (NOT YET DEPLOYED — blocked on day-1 faucet + first deploy; see README.md)
+      `https://latest.testnets.gno.land/r/g1ut9xsjsjt9mewffzngkr345d5lqueyvkrucv7t/break-the-tavern/registry`
+      (deployed 2026-12-08 — tx `lPuKO5cQqaKALHGgBgPE3BRA3j/5xJacjPnHLT6Z+wc=`, height 1702766; waiting for the package approver — "Not Yet Enabled")
 - [ ] **Public repo** — push this folder to a public GitHub repo (do NOT push yet from this build; the user pushes when ready). Repo must be public; link is required in the DoraHacks header.
 - [ ] **Demo video (required)** — record the project working: the mock replay, then the LIVE break on Onyx (escrow re-entrancy +50 ugnot, curve rounding +25 ugnot, vault resisting). Show the registry leaderboard and at least one tx on the Onyx explorer. No slides-only video.
 - [ ] **Short description** (use on DoraHacks):
