@@ -54,7 +54,7 @@ Compare with the `source_sha256` values in `evidence/evidence.json`.
 gno test ./...
 ```
 
-Expected: **18 Gno tests** (escrow 3, vault 5, curve 3, attacker 3, registry 4). **Status at build time: NOT RUN** — no `gno`/`go` toolchain was available on the build machine, so no Gno test run is claimed. Run it yourself; if it fails, the Gno code (not the mock) is the source of truth and the README's claims must be corrected to match.
+Expected: **18 Gno tests** (escrow 3, vault 5, curve 3, attacker 3, registry 4). **Status: 18/18 PASS on Gno v1.8.1 (GNOROOT=/root/gno), run 2026-12-08.** Run it yourself; if it fails, the Gno code (not the mock) is the source of truth and the README's claims must be corrected to match.
 
 ## 6. Check the Gemini judge disclosure
 
@@ -69,4 +69,4 @@ Expected: **18 Gno tests** (escrow 3, vault 5, curve 3, attacker 3, registry 4).
 - Mock replay: 10/10 PASS, 2 BROKEN / 8 RESISTED, exact gains +50 / +25.
 - Python tests: 14/14 OK.
 - Live: registry leaderboard with real tx hashes that resolve on Onyx, balances matching, one BROKEN escrow tx and one BROKEN curve tx, eight RESISTED txs.
-- Gno tests: 18/18 passing under `gno test` (to be confirmed on a machine with the toolchain).
+- Gno tests: 18/18 passing under `gno test ./...` on Gno v1.8.1 (verified 2026-12-08).

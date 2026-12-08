@@ -18,7 +18,7 @@ Deadline: **18 Dec 2026, 01:00 UTC (02:00 WAT)**. Judging 18–21 Dec; winners a
 - [ ] **Project name has no "Gno" prefix** — the name is "Break the Tavern". Do not rename it with a Gno prefix.
 - [ ] **No copied work** — targets are our own clones named by pattern, not by person. Do NOT copy WardScan, RealmQuality, or Arena of Realms. Do NOT attack other builders' live realms.
 - [ ] **Solo entry** — 1 member. No entry fee. Nigeria is not excluded; KYC is winners-only.
-- [ ] **Gno tests run and passing** — `gno test ./...` (18 tests). NOT RUN YET (no toolchain on the build machine). Run before submitting and record the result.
+- [x] **Gno tests run and passing** — `gno test ./...` → 18/18 PASS on Gno v1.8.1 (GNOROOT=/root/gno), run 2026-12-08.
 - [ ] **Python tests passing** — 14/14. Done (see VERIFY.md).
 - [ ] **Mock runner green** — `python3 run_attacks.py` → 10/10 PASS, 2 BROKEN / 8 RESISTED. Done.
 - [ ] **Gemini judge review done** — `judge/checklist.md` completed, `judge/review-log.md` written. NOT DONE YET (manual, user runs in Gemini).

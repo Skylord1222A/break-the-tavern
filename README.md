@@ -71,7 +71,7 @@ This is the step that has actually blocked hackathon builders for days. Do it on
    **GNOROOT quirk:** prebuilt binaries look for a compiled-in `/__w/gno/gno` path that does not exist. Point `GNOROOT` at a matching v1.8.0/v1.8.1 source checkout, e.g. `export GNOROOT=$HOME/gno` after cloning that version.
 2. **Create a key:** `gnokey add dev`
 3. **Faucet — human step, in a browser:** go to **https://faucet.gno.land** and solve the **hCaptcha**. The drip API without a captcha token is rejected (`"invalid captcha request"`). You get 100/200/300 GNOT per claim — far more than enough (deploy ≈ 0.005–0.32 GNOT + gas); the problem is the human step, not the amount. No API key, no script, no shortcut exists for this.
-4. **Replace the placeholder address everywhere:** this repo uses `g1ut9xsjsjt9mewffzngkr345d5lqueyvkrucv7t` as the realm-path placeholder. Replace it with your real g1 address before deploying. Do not deploy under the placeholder. (`scripts/deploy.sh` refuses to run until you set `GNO_ADDR`.)
+4. **Realm-path address:** `g1ut9xsjsjt9mewffzngkr345d5lqueyvkrucv7t` is the real deploy address and is already substituted in all files — it is not a placeholder. (`scripts/deploy.sh` reads `GNO_ADDR`.)
 5. **First deploy (smoke test, before the "real" code):** deploy the counter example or just `p/guard` first to prove the whole path works:
    ```bash
    export GNO_ADDR=g1...your-address...
@@ -79,7 +79,7 @@ This is the step that has actually blocked hackathon builders for days. Do it on
    ```
    Then check it renders at `https://latest.testnets.gno.land/r/<your-g1>/break-the-tavern/registry`.
 6. **Traps:**
-   - **Gas fee must be in `ugnot`, not `gnot`.** A `gnot` fee is compared against a zero gnot balance and fails "insufficient funds" even with 100 GNOT in the account.
+   - **Gas fee must be in `ugnot`, not `gnot`, and must cover the gas wanted.** A `gnot` fee is compared against a zero gnot balance and fails "insufficient funds" even with 100 GNOT in the account. The chain charges **1 ugnot per 1000 gas**, so `--gas-wanted 40000000` needs 40000 ugnot — deploy with `-gas-fee 50000ugnot` (headroom included).
    - **Packages need tens of millions of gas** — one package needed ~20.7M gas. Use `--gas-wanted 40000000`. First call on a realm needs ~3.6M gas (cold load).
    - **Packages are immutable** — a new version is a new path (e.g. `guard2`). Realm paths live under your own g1 address.
    - Deploy deposit ≈ 0.7 GNOT at 100 ugnot/byte for ~7 KB of code.
@@ -105,9 +105,7 @@ gno test ./...     # requires the gno toolchain
 
 Gno test files: `realms/escrow/escrow_test.gno` (3 tests), `realms/vault/vault_test.gno` (5), `realms/curve/curve_test.gno` (3), `realms/attacker/attacker_test.gno` (3), `realms/registry/registry_test.gno` (4) — **18 Gno tests total**. Note: the escrow and curve tests document the deliberate vulnerabilities — they PASS against the vulnerable code (proving the bug exists) and must FAIL against a fixed target. That is the point.
 
-**Honest status: the Gno tests have NOT been run here.** No `gno`/`go` toolchain is available on this machine (`which gno go` → neither found), so `gno test` could not be executed and no Gno test run is claimed. Run `gno test ./...` on your machine after installing the toolchain (step 1 above) and record the result in `VERIFY.md` before submitting.
-
-Python tests: **14 tests** (`tests/test_runner.py`, stdlib `unittest`), all passing — see "Verify" below.
+Gno tests: 18/18 PASS on Gno v1.8.1 (GNOROOT=/root/gno), run 2026-12-08 on this machine — attacker 3, vault 5, registry 4, curve 3, escrow 3. Python tests: 14/14. Mock runner: 10/10, 2 BROKEN / 8 RESISTED.
 
 ## Gemini judge usage (documented, not a black box)
 
@@ -131,8 +129,16 @@ See `SUBMISSION.md` — the DoraHacks checklist. Do not submit until the live On
 
 ## Limits (honest)
 
-- Mock evidence is not live evidence. The two BROKEN results are proven in the deterministic mock model and in the Gno code's logic, but **no live Onyx tx exists yet** — the faucet + deploy on the user's machine is the remaining blocker.
-- Gno code is written Go-like from the docs and has **not been compiled or tested with the gno toolchain** on this machine (none available). `gno test` / `gno fmt` must be run before deploy; banker-call API names are the single integration point to verify (`pay()` in each target).
+- **Live deploy: 2026-12-08 ~03:42 WAT on Onyx testnet (chain-id `onyx-1`).** Deploy txs, all six packages:
+  - guard: `pkkgcJ4tV/5V+R/eWy5/7KiCiMWIOzcQOC+DYLyXh8Y=` — height 1702665
+  - escrow: `wlhD1miYjeB6V+QNbqOOYdbcHq+r/n0dwSiiGGG0CN8=` — height 1702682
+  - vault: `z5kFqekn5MrXkJNag+t1xKXd/a9AaFjPNYYyq5hnv0E=` — height 1702684
+  - curve: `jfwwXcuiW38CpDwwpZ/Ea29UkBPKclFxqqFow7cNj9c=` — height 1702713
+  - attacker: `p3NZHoHAO4qXYbiq7UOsMIurotQE5aihMEVEXbsjSew=` — height 1702751
+  - registry: `lPuKO5cQqaKALHGgBgPE3BRA3j/5xJacjPnHLT6Z+wc=` — height 1702766
+  - Registry: https://latest.testnets.gno.land/r/g1ut9xsjsjt9mewffzngkr345d5lqueyvkrucv7t/break-the-tavern/registry
+  - Status at time of writing: deployed, waiting for the package approver to enable it ("Not Yet Enabled"). Live replay has NOT run yet — no live verdicts recorded yet, mock evidence is still labelled mock.
+- Gno code is compiled and tested on Gno v1.8.1 (18/18 tests pass); the single integration point to re-check on chain is the banker call (`pay()` in each target).
 - The mock model mirrors the accounting logic, not the full Gno VM (cross-realm calls, banker, gas). A live run could surface VM behaviour the mock does not model — that is exactly what the live replay is for.
 - Front-running is modelled only as racing an approval (no commit-reveal exists in these targets); a real mempool front-run on a live curve is out of scope for this harness.
 - No secrets, no fake tx hashes, no fake explorer links anywhere in this repo.
