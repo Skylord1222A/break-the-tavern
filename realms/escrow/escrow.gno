@@ -27,7 +27,8 @@ import (
 	"chain/banker"
 	"chain/runtime/unsafe"
 	"errors"
-	"fmt"
+
+	"gno.land/p/nt/ufmt/v0"
 )
 
 // Milestone is one funded tranche of the escrow.
@@ -179,10 +180,10 @@ func IsReleased(i int) bool {
 // Render renders a gnoweb status page.
 func Render(path string) string {
 	s := "# Milestone Escrow (TARGET CLONE — deliberately vulnerable)\n\n"
-	s += fmt.Sprintf("Creator: %s\n\nBalance: %d ugnot\n\n", creator, balance)
+	s += ufmt.Sprintf("Creator: %s\n\nBalance: %d ugnot\n\n", creator, balance)
 	s += "## Milestones\n\n"
 	for i, m := range milestones {
-		s += fmt.Sprintf("- #%d: %d ugnot, approved=%v, released=%v\n", i, m.Amount, m.Approved, m.Released)
+		s += ufmt.Sprintf("- #%d: %d ugnot, approved=%v, released=%v\n", i, m.Amount, m.Approved, m.Released)
 	}
 	s += "\n> WARNING: this target is DELIBERATELY vulnerable to re-entrancy (CEI violation). See README.md.\n"
 	return s

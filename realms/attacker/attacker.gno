@@ -35,9 +35,7 @@
 //   gno.land/r/g1ut9xsjsjt9mewffzngkr345d5lqueyvkrucv7t/break-the-tavern/attacker
 package attacker
 
-import (
-	"fmt"
-)
+import "gno.land/p/nt/ufmt/v0"
 
 // Attack is one named attack case.
 type Attack struct {
@@ -75,7 +73,7 @@ func OnReceive(cur realm, from address, amount int64) string {
 	// The call either succeeds (vulnerable target -> BROKEN) or fails
 	// (secure target -> RESISTED). The result is judged by balances,
 	// not by this string.
-	lastResult = fmt.Sprintf("OnReceive from %s amount %d: re-entry attempted", from, amount)
+	lastResult = ufmt.Sprintf("OnReceive from %s amount %d: re-entry attempted", from, amount)
 	return lastResult
 }
 
@@ -87,7 +85,7 @@ func Render(path string) string {
 	s := "# Attacker Library (Break the Tavern)\n\n"
 	s += "Each attack is a named case; the verdict is the on-chain tx result, recorded in the registry realm — never the attacker's own claim.\n\n"
 	for _, a := range Attacks {
-		s += fmt.Sprintf("- **%s** vs `%s`: %s\n", a.ID, a.Target, a.Desc)
+		s += ufmt.Sprintf("- **%s** vs `%s`: %s\n", a.ID, a.Target, a.Desc)
 	}
 	return s
 }

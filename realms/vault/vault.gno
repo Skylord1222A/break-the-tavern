@@ -30,7 +30,8 @@ import (
 	"chain"
 	"chain/banker"
 	"errors"
-	"fmt"
+
+	"gno.land/p/nt/ufmt/v0"
 )
 
 // MinDeposit is the smallest deposit in ugnot. Dust below this is rejected,
@@ -122,7 +123,7 @@ func TotalDeposits() int64 { return totalDeposits }
 // Render renders a gnoweb status page.
 func Render(path string) string {
 	s := "# Savings Vault (TARGET CLONE — secure control)\n\n"
-	s += fmt.Sprintf("Total deposits: %d ugnot\nTotal shares: %d\nMinimum deposit: %d ugnot\n\n", totalDeposits, totalShares, MinDeposit)
+	s += ufmt.Sprintf("Total deposits: %d ugnot\nTotal shares: %d\nMinimum deposit: %d ugnot\n\n", totalDeposits, totalShares, MinDeposit)
 	s += "Invariants: no withdraw above deposit; no double-claim (shares burned before payment); no rounding-up; re-entrancy lock; dust rejected.\n"
 	return s
 }

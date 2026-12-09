@@ -21,7 +21,8 @@ package registry
 
 import (
 	"errors"
-	"fmt"
+
+	"gno.land/p/nt/ufmt/v0"
 )
 
 // Verdict is one recorded attack outcome.
@@ -89,10 +90,10 @@ func Render(path string) string {
 	if len(verdicts) == 0 {
 		return s + "No verdicts recorded yet. Run `python3 run_attacks.py` (mock) or the live replay.\n"
 	}
-	s += fmt.Sprintf("Verdicts: %d — BROKEN: %d, RESISTED: %d\n\n", len(verdicts), BrokenCount(), len(verdicts)-BrokenCount())
+	s += ufmt.Sprintf("Verdicts: %d — BROKEN: %d, RESISTED: %d\n\n", len(verdicts), BrokenCount(), len(verdicts)-BrokenCount())
 	s += "| Target | Attack | Verdict | Attacker gain (ugnot) | Tx |\n|---|---|---|---|---|\n"
 	for _, v := range verdicts {
-		s += fmt.Sprintf("| %s | %s | **%s** | %d | %s |\n", v.Target, v.Attack, v.Result, v.AttackerGain, v.TxHash)
+		s += ufmt.Sprintf("| %s | %s | **%s** | %d | %s |\n", v.Target, v.Attack, v.Result, v.AttackerGain, v.TxHash)
 	}
 	s += "\nVerdicts are append-only. A verdict is the on-chain tx result, never an LLM score. Mock runs are labelled mock.\n"
 	return s

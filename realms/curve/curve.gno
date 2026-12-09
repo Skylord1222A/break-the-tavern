@@ -32,7 +32,8 @@ import (
 	"chain"
 	"chain/banker"
 	"errors"
-	"fmt"
+
+	"gno.land/p/nt/ufmt/v0"
 )
 
 var (
@@ -134,7 +135,7 @@ func BalanceOf(a address) int64 { return balances[a] }
 // Render renders a gnoweb status page.
 func Render(path string) string {
 	s := "# Bonding Curve (TARGET CLONE — deliberately vulnerable)\n\n"
-	s += fmt.Sprintf("Reserve: %d ugnot\nSupply: %d tokens\nBuy price (truncated): %d ugnot/token\n\n", reserve, supply, BuyPrice())
+	s += ufmt.Sprintf("Reserve: %d ugnot\nSupply: %d tokens\nBuy price (truncated): %d ugnot/token\n\n", reserve, supply, BuyPrice())
 	s += "> WARNING: this target is DELIBERATELY vulnerable to a rounding / truncated-price drain (buy cheap, sell at true value). See README.md.\n"
 	return s
 }
