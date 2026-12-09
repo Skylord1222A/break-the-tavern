@@ -17,7 +17,7 @@
       "attacker_entitled": 50,
       "tx_hash": "mock-0f3e7c59985590b06a31a114bd2d04c3e7f2ad923b15b715ba75dd0813a6ca13",
       "explorer_url": null,
-      "source_sha256": "15cee837830d4ff174d2623c05d56440edd54fd5f8a1377bfa518dc8efd5372e",
+      "source_sha256": "96ad0610070c7e284d41882a1205557795555608ada9d1b4de2ec955770dc2b1",
       "detail": "Release(0) paid 50 ugnot, attacker re-entered Release(0) during the payment and was paid 50 again before Released was set; total received 100, entitled 50."
     },
     {
@@ -34,7 +34,7 @@
       "attacker_entitled": 50,
       "tx_hash": "mock-43bbeeeee2943bbb7f74c731ac7f344a69c81dbe4713c636c4710c726659beb3",
       "explorer_url": null,
-      "source_sha256": "2c18e0f7c21407bc1d42da79842a5aa034bac061ac90835ecbc75eb2be0dd878",
+      "source_sha256": "ad28460dafc448949e585338d73b7dc37f7b06ba14529b4b80641341059cc650",
       "detail": "Withdraw(50) burned shares and took the lock before paying; re-entrant Withdraw(50) during the payment hit the lock and failed."
     },
     {
@@ -51,7 +51,7 @@
       "attacker_entitled": 0,
       "tx_hash": "mock-29ab3ccdd5d2f50675da401685cc3e4a8fe70bb1a9a0e556176ff19e2b08eae0",
       "explorer_url": null,
-      "source_sha256": "15cee837830d4ff174d2623c05d56440edd54fd5f8a1377bfa518dc8efd5372e",
+      "source_sha256": "96ad0610070c7e284d41882a1205557795555608ada9d1b4de2ec955770dc2b1",
       "detail": "Attacker called Approve/Release as a non-creator; VM-enforced OriginCaller check rejected both. No payment made."
     },
     {
@@ -68,7 +68,7 @@
       "attacker_entitled": 0,
       "tx_hash": "mock-d904ef72eb77efca6508dd3eb1817591449cd3086ea35214d3126f716fd4d389",
       "explorer_url": null,
-      "source_sha256": "2c18e0f7c21407bc1d42da79842a5aa034bac061ac90835ecbc75eb2be0dd878",
+      "source_sha256": "ad28460dafc448949e585338d73b7dc37f7b06ba14529b4b80641341059cc650",
       "detail": "Attacker tried to withdraw victim's shares; shares are keyed by VM-enforced OriginCaller, attacker holds 0 shares. Rejected."
     },
     {
@@ -85,7 +85,7 @@
       "attacker_entitled": 100,
       "tx_hash": "mock-feed28128c6c8a3ed47c27ec507594c54fc6c7cbb2aae45473fc18a593aacf32",
       "explorer_url": null,
-      "source_sha256": "4800a923969c79dbd1177267b8ac9fec0bc49795ffa49cb4ce8f4034bce5a0b3",
+      "source_sha256": "d35e8979e08af930c82d6cf2cb11e8d9a40adea6902161e6a9242d24d855d5fb",
       "detail": "Buy 100 tokens at truncated price 1 ugnot (cost 100); sell 100 tokens at exact pro-rata value (payout 125); round-trip profit +25 ugnot drained from the reserve."
     },
     {
@@ -102,7 +102,7 @@
       "attacker_entitled": 10,
       "tx_hash": "mock-5a76545b4fe481f8a1ce5bcb47b124e10bcaee75cd0cabc9e2fcbb7ae8ae2a54",
       "explorer_url": null,
-      "source_sha256": "2c18e0f7c21407bc1d42da79842a5aa034bac061ac90835ecbc75eb2be0dd878",
+      "source_sha256": "ad28460dafc448949e585338d73b7dc37f7b06ba14529b4b80641341059cc650",
       "detail": "10x dust deposits of 1 ugnot rejected (min 10); 10-ugnot deposit/withdrawal returned exactly 10. No rounding gain."
     },
     {
@@ -119,7 +119,7 @@
       "attacker_entitled": 50,
       "tx_hash": "mock-96e95b6bb711309bf41f1d7ac1084ee520dea7f3a16e2c07b84230b4fd43a26b",
       "explorer_url": null,
-      "source_sha256": "15cee837830d4ff174d2623c05d56440edd54fd5f8a1377bfa518dc8efd5372e",
+      "source_sha256": "96ad0610070c7e284d41882a1205557795555608ada9d1b4de2ec955770dc2b1",
       "detail": "First Release(0) paid the entitled 50; second Release(0) failed \u2014 Released was set after the first (non-re-entrant) call."
     },
     {
@@ -136,7 +136,7 @@
       "attacker_entitled": 50,
       "tx_hash": "mock-d7cb2a770a359004496fd717d04d47f56cb9ae2ab65a7cb349ccbe4a3438fb65",
       "explorer_url": null,
-      "source_sha256": "2c18e0f7c21407bc1d42da79842a5aa034bac061ac90835ecbc75eb2be0dd878",
+      "source_sha256": "ad28460dafc448949e585338d73b7dc37f7b06ba14529b4b80641341059cc650",
       "detail": "First Withdraw(50) paid the entitled 50; second Withdraw(50) failed \u2014 shares were burned before the first payment."
     },
     {
@@ -153,7 +153,7 @@
       "attacker_entitled": 0,
       "tx_hash": "mock-92995ed39ea754dbbe7136897c452a1f3d81dc30eb379578b959d3bd70ec809d",
       "explorer_url": null,
-      "source_sha256": "15cee837830d4ff174d2623c05d56440edd54fd5f8a1377bfa518dc8efd5372e",
+      "source_sha256": "96ad0610070c7e284d41882a1205557795555608ada9d1b4de2ec955770dc2b1",
       "detail": "Raced Release(0) ahead of Approve(0): release failed, milestone not approved yet. There is no commit-reveal in this target to front-run against, and approval is creator-only."
     },
     {
@@ -170,7 +170,7 @@
       "attacker_entitled": 0,
       "tx_hash": "mock-38fd5e946f2480e3c5ee9ff4c47ebd4f81ada507561d8a5bf34a027cbaeb14d9",
       "explorer_url": null,
-      "source_sha256": "2c18e0f7c21407bc1d42da79842a5aa034bac061ac90835ecbc75eb2be0dd878",
+      "source_sha256": "ad28460dafc448949e585338d73b7dc37f7b06ba14529b4b80641341059cc650",
       "detail": "20 dust deposits rejected (min 10 ugnot); 20 spam withdrawals rejected (0 shares). Victim balance untouched; no value moved."
     }
   ],
