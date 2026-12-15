@@ -2,15 +2,15 @@
 
 Deadline: **18 Dec 2026, 01:00 UTC (02:00 WAT)**. Judging 18–21 Dec; winners announced 21 Dec; KYC deadline 22 Dec; prizes paid 23–24 Dec in GNOT.
 
-**Do NOT submit until every box below is ticked.**
+**Remaining before submit: upload the demo video and paste its link in the checklist below.**
 
 ## DoraHacks submission checklist
 
 - [x] **Live Onyx testnet deploy link** — registry realm rendering the leaderboard:
       `https://onyx.testnets.gno.land/r/g1ut9xsjsjt9mewffzngkr345d5lqueyvkrucv7t/break-the-tavern/registry`
       (deployed 2026-12-08 — registry tx `lPuKO5cQqaKALHGgBgPE3BRA3j/5xJacjPnHLT6Z+wc=`, height 1702766; enabled on Onyx and replayed 2026-12-14: `Verdicts: 11 — BROKEN: 1, RESISTED: 10`, i.e. 10 named live cases + 1 disclosed duplicate row).
-- [ ] **Public repo** — push this folder to a public GitHub repo (do NOT push yet from this build; the user pushes when ready). Repo must be public; link is required in the DoraHacks header.
-- [ ] **Demo video (required)** — record the project working: the mock replay, then the LIVE replay on Onyx — show curve ROUNDING-01 **BROKEN, +25 ugnot** (Buy 100 for 100 → Sell 100 for 125, reserve 150 → 125), the vault attacks **RESISTED**, the escrow attack **RESISTED** (v1.8.1 has no receive hook, so re-entry is the sequential guard test), and the probe-signed SPOOF-01 attempts rejected. Show the registry leaderboard and at least one live tx on the Onyx explorer. No slides-only video.
+- [x] **Public repo** — https://github.com/Skylord1222A/break-the-tavern (public; pushed commit `1017853`).
+- [ ] **Demo video (required) — built, pending upload.** Paste the uploaded video link here: _TBD_. Demo covers the mock replay, the LIVE replay on Onyx (curve ROUNDING-01 **BROKEN, +25 ugnot**; vault and escrow attacks **RESISTED**; probe-signed SPOOF-01 rejected), the registry leaderboard, and at least one live tx on the Onyx explorer.
 - [ ] **Short description** (use on DoraHacks):
       > "Break the Tavern" proves, with real transactions, whether a money-handling Gno realm can actually be broken. It attacks its own clones of a milestone escrow, a savings vault, and a bonding curve with six named attacks (re-entrancy, caller-spoofing, rounding/dust, double-claim, front-running, griefing) and records BROKEN / RESISTED verdicts with tx hashes, balances before/after, and source fingerprints in an on-chain registry with a gnoweb leaderboard. Live on Onyx: 10 named cases recorded — the curve's truncated buy price is BROKEN and drained +25 ugnot (buy 100 for 100, sell for 125), while the vault and escrow resist every live attempt (caller identity is VM-enforced, shares burn before payout, and v1.8.1's banker has no receive hook so escrow re-entry resolves to the sequential guard test). Gemini designs the attack hypotheses and grades the evidence; the verdict is always the tx, never an LLM score.
 - [x] **README** explaining what the project does and how to use it — done (`README.md`, including live results, curve → curve2 → curve3 story, duplicate-row disclosure).
@@ -21,9 +21,9 @@ Deadline: **18 Dec 2026, 01:00 UTC (02:00 WAT)**. Judging 18–21 Dec; winners a
 - [x] **Gno tests run and passing** — `gno test ./...` → 18/18 PASS on Gno v1.8.1 (GNOROOT=/root/gno), run 2026-12-08.
 - [x] **Python tests passing** — 14/14. Done (see VERIFY.md).
 - [x] **Mock runner green** — `python3 run_attacks.py` → 10/10 PASS, 2 BROKEN / 8 RESISTED. Done.
-- [ ] **Gemini judge review done** — `judge/checklist.md` completed, `judge/review-log.md` written. NOT DONE YET (manual, user runs in Gemini).
+- [ ] **Gemini judge review (optional — not done)** — not required for submission and not a blocker. Manual review in Gemini has not been run; `judge/checklist.md` and `judge/prompt.md` are documented if used. The verdict is always the on-chain tx result, never an LLM score.
 - [x] **Live evidence replaces mock evidence** — real tx hashes recorded in the registry realm and in `evidence/live-evidence.md` (10 named live cases, all proof txs + heights + revert payloads). Mock evidence remains separately labelled in `evidence/evidence.json` / `evidence/evidence.md`.
-- [ ] **No secrets in the repo** — no keys, no `.env`, no real tx hashes invented. `.gitignore` covers keys/`.env`. Check with `git status` before pushing.
+- [x] **No secrets in the repo** — secret scan clean (no keys, no `.env`, no key files); `.gitignore` covers keys/`.env`; verified before push.
 
 ## Live replay notes to keep with the submission
 

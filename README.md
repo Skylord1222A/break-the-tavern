@@ -4,6 +4,9 @@
 
 Gnome Tavern Hackathon (Gno.land, DoraHacks) — deadline **18 Dec 2026, 01:00 UTC**. Solo entry. No "Gno" prefix in the name (per the rules).
 
+- **Demo video:** _[DEMO_VIDEO_URL — placeholder, fill after upload]_
+- **Registry screenshot:** _[REGISTRY_SCREENSHOT — placeholder, add after upload]_
+
 ## 1. Customer
 
 **Gno builders deploying money-handling realms to mainnet** — milestone escrows, savings vaults, bonding curves, staking and payment-split realms that hold user funds.
@@ -15,6 +18,7 @@ Gnome Tavern Hackathon (Gno.land, DoraHacks) — deadline **18 Dec 2026, 01:00 U
 - **Paid adversarial testing, per realm deployment or upgrade.** Each run attacks a labelled clone of the realm with the named attack library (re-entrancy, caller-spoofing, rounding/dust, double-claim, front-running, griefing), measures balances before/after, and records a BROKEN or RESISTED verdict with the proof tx.
 - **Repeat runs per change.** Every deployment or upgrade gets a fresh run; each verdict carries the target's source SHA-256 fingerprint, so a re-run after a fix ties the new verdict to the exact code tested.
 - **Public verdict registry as a trust signal.** Verdicts are appended to a permissionless on-chain registry with a gnoweb leaderboard. A builder can point depositors or judges at the registry row and the real tx — the verdict is the on-chain tx result, never an LLM score.
+- **Example pricing hypothesis (unvalidated).** A fixed fee per realm run plus a re-run fee per upgrade. This is an example hypothesis only — it is not tested, nobody has been charged, and there is no revenue yet.
 - **Honest status: no users and no revenue yet.** Nobody has paid for a run. Pricing, demand and the go-to-market are unvalidated hypotheses; what exists is the working harness and the live proof in section 3, not traction.
 
 ## 3. Live proof (Onyx testnet, replayed 2026-12-14)
@@ -83,6 +87,7 @@ Have a money-handling realm you want tested? Submit a clone, not your live realm
 - **Testnet only (Onyx, `onyx-1`).** No mainnet deployment and no real funds; all ugnot is testnet. Two earlier curve deploys (`curve`, `curve2`) each hold 100 stranded testnet ugnot with no withdraw path, disclosed in `evidence/live-evidence.md`.
 - **Registry has 11 rows for 10 named cases** because Case 8's `Record()` was submitted twice; the registry is append-only with no delete, and the duplicate is disclosed above.
 - **Mock != live.** The mock mirrors accounting logic, not the Gno VM (cross-realm calls, banker, gas). Live divergences are recorded rather than back-fitted, and the live curve target is `curve3`.
+- **Registry is permissionless and self-reported.** Anyone can call `Record()`, and the recorded fields (result, balances, gain, source SHA-256, proof tx hash) are supplied by the reporter. The registry does not validate the proof tx or source hash on-chain. Roadmap before paid mainnet runs: a verified reporter model plus tx and source-hash validation.
 - **No users, no revenue, no mainnet.** The offer in section 2 is a proposal backed by the working harness and live proof, not a claim of customers or income.
 
 ## What it does
@@ -147,31 +152,6 @@ python3 -m unittest discover -s tests -v
 python3 run_attacks.py --live    # refuses until Onyx is configured (see below)
 ```
 
-## Day 1: faucet + first deploy (do this FIRST, before writing more code)
-
-This is the step that has actually blocked hackathon builders for days. Do it on day 1.
-
-1. **Install the toolchain** (one install gives `gno`, `gnokey`, `gnodev`):
-   ```bash
-   curl -fsSL https://raw.githubusercontent.com/gnolang/gno/master/misc/install.sh | sh
-   ```
-   **GNOROOT quirk:** prebuilt binaries look for a compiled-in `/__w/gno/gno` path that does not exist. Point `GNOROOT` at a matching v1.8.0/v1.8.1 source checkout, e.g. `export GNOROOT=$HOME/gno` after cloning that version.
-2. **Create a key:** `gnokey add dev`
-3. **Faucet — human step, in a browser:** go to **https://faucet.gno.land** and solve the **hCaptcha**. The drip API without a captcha token is rejected (`"invalid captcha request"`). You get 100/200/300 GNOT per claim — far more than enough (deploy ≈ 0.005–0.32 GNOT + gas); the problem is the human step, not the amount. No API key, no script, no shortcut exists for this.
-4. **Realm-path address:** `g1ut9xsjsjt9mewffzngkr345d5lqueyvkrucv7t` is the real deploy address and is already substituted in all files — it is not a placeholder. (`scripts/deploy.sh` reads `GNO_ADDR`.)
-5. **First deploy (smoke test, before the "real" code):** deploy the counter example or just `p/guard` first to prove the whole path works:
-   ```bash
-   export GNO_ADDR=g1...your-address...
-   bash scripts/deploy.sh
-   ```
-   Then check it renders at `https://onyx.testnets.gno.land/r/<your-g1>/break-the-tavern/registry`.
-6. **Traps:**
-   - **Gas fee must be in `ugnot`, not `gnot`, and must cover the gas wanted.** A `gnot` fee is compared against a zero gnot balance and fails "insufficient funds" even with 100 GNOT in the account. The chain charges **1 ugnot per 1000 gas**, so `--gas-wanted 40000000` needs 40000 ugnot — deploy with `-gas-fee 50000ugnot` (headroom included).
-   - **Packages need tens of millions of gas** — one package needed ~20.7M gas. Use `--gas-wanted 40000000`. First call on a realm needs ~3.6M gas (cold load).
-   - **Packages are immutable** — a new version is a new path (e.g. `guard2`). Realm paths live under your own g1 address.
-   - Deploy deposit ≈ 0.7 GNOT at 100 ugnot/byte for ~7 KB of code.
-   - Testnet: Onyx, chain-id `onyx-1`, RPC `https://rpc.onyx.testnets.gno.land:443`, explorer `https://onyx.testnets.gno.land`.
-
 ## Live replay (after deploy)
 
 ```bash
@@ -192,7 +172,7 @@ gno test ./...     # requires the gno toolchain
 
 Gno test files: `realms/escrow/escrow_test.gno` (3 tests), `realms/vault/vault_test.gno` (5), `realms/curve/curve_test.gno` (3), `realms/attacker/attacker_test.gno` (3), `realms/registry/registry_test.gno` (4) — **18 Gno tests total**. Note: the escrow and curve tests document the deliberate vulnerabilities — they PASS against the vulnerable code (proving the bug exists) and must FAIL against a fixed target. That is the point.
 
-Gno tests: 18/18 PASS on Gno v1.8.1 (GNOROOT=/root/gno), run 2026-12-08 on this machine — attacker 3, vault 5, registry 4, curve 3, escrow 3. Python tests: 14/14. Mock runner: 10/10, 2 BROKEN / 8 RESISTED.
+Gno tests: 18/18 PASS on Gno v1.8.1, run 2026-12-08 — attacker 3, vault 5, registry 4, curve 3, escrow 3. Python tests: 14/14. Mock runner: 10/10, 2 BROKEN / 8 RESISTED.
 
 ## Gemini judge usage (documented, not a black box)
 
@@ -202,17 +182,13 @@ Gemini is used **only** to (a) design attack hypotheses and (b) grade the eviden
 - `judge/checklist.md` — the manual checklist the user runs in Gemini.
 - No API key in the repo, no code calls Gemini.
 
-## Field context (from the field check, 8 Dec 2026)
-
-304 builds / 594 hackers on DoraHacks; $40,000 in GNOT total ($10,000 upfront across 16 winners: 1st $2,000, 2nd $1,000, 14× $500; up to $30,000 retention that is very hard to earn — budget for $0). Judging: technical 40%, user appeal 20%, creativity 20%, docs/demo 20%. Honest win chance for a complete, deployed, video'd entry: top-16 ≈ 20–30%, 1st <5%. Nigeria is not excluded; KYC is winners-only (by 22 Dec). Full field-check report: `~/workspace/research_notes/gnome-tavern-field-check-20261208-0007/report.md` (not in this repo).
-
 ## Verify
 
 See `VERIFY.md` — the 3-minute judge verification guide.
 
 ## Submission
 
-See `SUBMISSION.md` — the DoraHacks checklist. Do not submit until the live Onyx deploy + demo video exist.
+See `SUBMISSION.md` — the DoraHacks checklist and current submission status.
 
 ## Live deployment record and limits detail
 
