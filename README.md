@@ -4,8 +4,8 @@
 
 Gnome Tavern Hackathon (Gno.land, DoraHacks) — deadline **18 Dec 2026, 01:00 UTC**. Solo entry. No "Gno" prefix in the name (per the rules).
 
-- **Demo video:** _[DEMO_VIDEO_URL — placeholder, fill after upload]_
-- **Registry screenshot:** _[REGISTRY_SCREENSHOT — placeholder, add after upload]_
+- **Demo video:** https://youtu.be/eLNtEefflOo
+- **Registry screenshot:** ![Break the Tavern registry leaderboard](docs/registry-leaderboard.jpg)
 
 ## 1. Customer
 
